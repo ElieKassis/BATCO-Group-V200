@@ -1,77 +1,52 @@
 (function () {
-  var PAGE = 12;
-  var DELAY = 700;
-  var buttons = document.querySelectorAll('.filters button');
   var cards = Array.prototype.slice.call(document.querySelectorAll('#grid .card'));
+  var buttons = document.querySelectorAll('.filters button');
   var count = document.getElementById('count');
-  var wrap = document.getElementById('more-wrap');
-  var more = document.getElementById('more');
-  var loading = document.getElementById('loading');
-  var sentinel = document.getElementById('sentinel');
-  var filter = 'all';
-  var limit = PAGE;
-  var ticking = false;
-  var busy = false;
-  var timer = null;
+  var canReveal = 'IntersectionObserver' in window;
+  var io = null;
 
-  function matches(c) {
-    return filter === 'all' || c.getAttribute('data-region') === filter;
-  }
-  function render() {
-    var total = 0, shown = 0;
+  if (canReveal) {
+    document.documentElement.classList.add('js-reveal');
+    // Keep image addresses out of the page until a project is on screen.
     cards.forEach(function (c) {
-      var ok = matches(c);
-      if (ok) total++;
-      var show = ok && total <= limit;
-      c.hidden = !show;
-      if (show) shown++;
+      var img = c.querySelector('img');
+      if (img) {
+        img.setAttribute('data-src', img.getAttribute('src'));
+        img.removeAttribute('src');
+      }
+    });
+    io = new IntersectionObserver(function (entries) {
+      var seen = entries.filter(function (e) { return e.isIntersecting; });
+      seen.sort(function (a, b) { return cards.indexOf(a.target) - cards.indexOf(b.target); });
+      seen.forEach(function (e, k) {
+        var c = e.target;
+        var img = c.querySelector('img');
+        if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+        c.style.transitionDelay = (k * 0.08) + 's';
+        c.classList.add('in');
+        io.unobserve(c);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    cards.forEach(function (c) {
+      c.classList.add('reveal');
+      io.observe(c);
+    });
+  }
+
+  function apply(f) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = f === 'all' || c.getAttribute('data-region') === f;
+      c.hidden = !ok;
+      if (ok) shown++;
     });
     count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' projects';
-    wrap.hidden = shown >= total;
-  }
-  function finishLoad() {
-    busy = false;
-    timer = null;
-    loading.hidden = true;
-    render();
-    onScroll();
-  }
-  function loadMore() {
-    if (busy || wrap.hidden) return;
-    busy = true;
-    loading.hidden = false;
-    limit += PAGE;
-    timer = window.setTimeout(finishLoad, DELAY);
-  }
-  function check() {
-    ticking = false;
-    if (busy || wrap.hidden) return;
-    if (sentinel.getBoundingClientRect().top < window.innerHeight + 400) loadMore();
-  }
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(check);
-    }
-  }
-  function setFilter(f) {
-    if (timer) { window.clearTimeout(timer); timer = null; }
-    busy = false;
-    loading.hidden = true;
-    filter = f;
-    limit = PAGE;
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false');
     });
-    render();
-    onScroll();
   }
-
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); });
+    b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
   });
-  more.addEventListener('click', loadMore);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  setFilter('all');
+  apply('all');
 })();
