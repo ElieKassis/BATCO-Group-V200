@@ -445,3 +445,18 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 .office p { font-size: 22px; line-height: 1.55; margin: 0 0 8px; }
 .office .tel { font-size: 20px; }
 @media (max-width: 760px) { .office { padding: 32px 26px; } .office h3 { font-size: 30px; } .office p { font-size: 18px; } }
+
+/* ---------- V33: News & Events and Library ---------- */
+.news-list { display: grid; gap: 22px; }
+.news-item { background: #0f0f0f; border: 1px solid var(--line); padding: 36px 44px; }
+.news-item .mono { font-size: 13px; color: var(--green); margin-bottom: 10px; }
+.news-item h3 { font-size: 28px; margin-bottom: 12px; }
+.news-item p { font-size: 18px; color: var(--ink-soft); margin-bottom: 14px; }
+.news-more { font-family: var(--mono); font-size: 14px; color: var(--green); }
+.lib-sub { font-size: 26px; margin: 8px 0 22px; }
+.lib-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.lib-item { margin: 0; border: 1px solid var(--line); background: #0f0f0f; overflow: hidden; position: relative; }
+.lib-item img { width: 100%; height: 220px; object-fit: cover; }
+.lib-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 8px; font-family: var(--mono); font-size: 13px; background: linear-gradient(to top, rgba(0,0,0,.9), transparent); }
+@media (max-width: 860px) { .lib-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .lib-grid { grid-template-columns: 1fr; } .news-item { padding: 24px; } }
