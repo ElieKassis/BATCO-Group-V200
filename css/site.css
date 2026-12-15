@@ -437,3 +437,11 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 .svc > p { grid-column: 2; font-size: 22px; line-height: 1.55; }
 .svc > .mono { grid-column: 2; font-size: 15px; margin-bottom: 10px; }
 @media (max-width: 760px) { .svc { grid-template-columns: 1fr; gap: 20px; padding: 32px 26px; } .svc img { width: 110px; height: 110px; grid-row: auto; grid-column: 1; } .svc > h3, .svc > p, .svc > .mono { grid-column: 1; } .svc > h3 { font-size: 30px; } }
+
+/* ---------- V33: office boxes use the same style as the services boxes ---------- */
+.offices { grid-template-columns: 1fr; gap: 26px; }
+.office { border: 1px solid var(--line); border-top: 1px solid var(--line); background: #0f0f0f; padding: 48px 56px; }
+.office h3 { font-size: 40px; margin-bottom: 14px; }
+.office p { font-size: 22px; line-height: 1.55; margin: 0 0 8px; }
+.office .tel { font-size: 20px; }
+@media (max-width: 760px) { .office { padding: 32px 26px; } .office h3 { font-size: 30px; } .office p { font-size: 18px; } }
