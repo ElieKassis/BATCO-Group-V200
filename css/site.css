@@ -464,3 +464,11 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 /* ---------- V33: contact note colour automatic (light text on dark) so it is clear ---------- */
 .contact-note { color: var(--ink); }
 .contact-note a { color: inherit; text-decoration: underline; }
+
+/* ---------- Projects: load more as you scroll ---------- */
+.card[hidden] { display: none; }
+.more-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; }
+.more-wrap[hidden] { display: none; }
+.more-btn { font: inherit; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 22px; background: transparent; color: var(--yellow, #ffd204); border: 1px solid currentColor; cursor: pointer; }
+.more-btn:hover, .more-btn:focus-visible { background: var(--yellow, #ffd204); color: #000; }
+#sentinel { width: 100%; height: 1px; }
