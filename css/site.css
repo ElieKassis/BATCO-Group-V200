@@ -467,8 +467,8 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 
 /* ---------- Projects: each project appears as it scrolls into view ---------- */
 .card[hidden] { display: none; }
-.js-reveal .card.reveal { transition: opacity .6s ease, transform .6s ease; }
-.js-reveal .card.reveal:not(.in) { opacity: 0; transform: translateY(32px); }
+.js-reveal .card.reveal { transition: opacity 1.2s ease, transform 1.2s ease; }
+.js-reveal .card.reveal:not(.in) { opacity: 0; transform: translateY(40px); }
 .js-reveal .card.reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js-reveal .card.reveal, .js-reveal .card.reveal:not(.in) { transition: none; transform: none; }

@@ -22,7 +22,7 @@
         var c = e.target;
         var img = c.querySelector('img');
         if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
-        c.style.transitionDelay = (k * 0.08) + 's';
+        c.style.transitionDelay = (k * 0.22) + 's';
         c.classList.add('in');
         io.unobserve(c);
       });
