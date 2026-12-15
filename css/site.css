@@ -460,3 +460,7 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 .lib-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 8px; font-family: var(--mono); font-size: 13px; background: linear-gradient(to top, rgba(0,0,0,.9), transparent); }
 @media (max-width: 860px) { .lib-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .lib-grid { grid-template-columns: 1fr; } .news-item { padding: 24px; } }
+
+/* ---------- V33: contact note colour automatic (light text on dark) so it is clear ---------- */
+.contact-note { color: var(--ink); }
+.contact-note a { color: inherit; text-decoration: underline; }
