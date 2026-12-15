@@ -169,7 +169,8 @@ footer.foot p{margin:0;font-family:var(--mono);font-size:12px;color:var(--ink-so
 .article .news-more{margin-top:28px}
 @media (max-width:640px){.article{padding:26px}}
 
-/* mission & vision: filled panels, no borders */
-.mv-card{background:var(--panel);border:none;padding:34px;box-shadow:none}
-.mv-card::before,.mv-card::after{display:none}
-.mv-card:hover{transform:none;border-color:transparent;box-shadow:none}
+/* mission & vision: no boxes */
+.mv-card{background:none;border:none;padding:8px 0 0;backdrop-filter:none;box-shadow:none}
+.mv-card::before{display:none}
+.mv-card:hover{transform:none;box-shadow:none;border-color:transparent}
+.mv-card::after{content:"";display:block;height:2px;width:90px;margin-top:24px;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
