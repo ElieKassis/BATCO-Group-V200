@@ -168,3 +168,15 @@ footer.foot p{margin:0;font-family:var(--mono);font-size:12px;color:var(--ink-so
 .article p{color:var(--ink-soft);font-size:18px;line-height:1.7;margin-bottom:18px}
 .article .news-more{margin-top:28px}
 @media (max-width:640px){.article{padding:26px}}
+
+/* ===== V201: values and approach restyled ===== */
+.values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:val;margin:10px 0 40px}
+.values span{counter-increment:val;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:18px 16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(0,229,255,.10),rgba(12,20,38,.6));font-family:var(--display);font-size:20px;font-weight:600;color:var(--white);transition:transform .3s,box-shadow .3s,border-color .3s}
+.values span::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 10px var(--cyan)}
+.values span:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 30px -6px rgba(0,229,255,.5)}
+.approach{list-style:none;counter-reset:appr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;margin:0}
+.approach li{counter-increment:appr;position:relative;padding:26px 26px 26px 92px;border:1px solid var(--line);background:var(--panel);color:var(--ink);line-height:1.55;font-size:18px;transition:border-color .3s,box-shadow .3s}
+.approach li:hover{border-color:var(--yellow);box-shadow:0 0 30px -8px rgba(255,210,4,.45)}
+@media (max-width:980px){.values{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.values{grid-template-columns:1fr 1fr}.approach{grid-template-columns:1fr}.approach li{font-size:16px}}
+
