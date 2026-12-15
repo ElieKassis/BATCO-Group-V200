@@ -160,3 +160,11 @@ footer.foot p{margin:0;font-family:var(--mono);font-size:12px;color:var(--ink-so
 .hero-media img{width:100%;max-width:100%;height:auto}
 .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .banner{overflow:hidden}
+
+/* ===== news article pages ===== */
+.article{position:relative;background:var(--panel);border:1px solid var(--line);padding:44px 48px;max-width:900px}
+.article .mono{color:var(--yellow);margin-bottom:12px}
+.article h3{font-size:30px;margin-bottom:22px}
+.article p{color:var(--ink-soft);font-size:18px;line-height:1.7;margin-bottom:18px}
+.article .news-more{margin-top:28px}
+@media (max-width:640px){.article{padding:26px}}
