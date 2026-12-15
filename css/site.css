@@ -472,3 +472,10 @@ footer.foot .foot-nav a { letter-spacing: 0; padding: 8px 6px; }
 .more-btn { font: inherit; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 22px; background: transparent; color: var(--yellow, #ffd204); border: 1px solid currentColor; cursor: pointer; }
 .more-btn:hover, .more-btn:focus-visible { background: var(--yellow, #ffd204); color: #000; }
 #sentinel { width: 100%; height: 1px; }
+
+/* ---------- Projects: visible loading indicator ---------- */
+.loading { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--ink-soft, #ccc); }
+.loading[hidden] { display: none; }
+.spin { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.25); border-top-color: currentColor; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
